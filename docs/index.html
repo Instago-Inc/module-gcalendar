@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gcalendar Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/gcalendar - V8 module</h1>
+      <p class="intro">Manage Google Calendar events and availability from your workflows with a small, focused helper. It keeps the surface area small so you can wire calendar actions into automations without heavy setup.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/gcalendar - V8 module</h1>
+<p>Manage Google Calendar events and availability from your workflows with a small, focused helper. It keeps the surface area small so you can wire calendar actions into automations without heavy setup.</p>
+<p>Learn more at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<p>Exports:</p>
+<ul>
+<li><code>configure({ calendarId?, userId? })</code></li>
+<li><code>calendarsList({ maxResults?, minAccessRole?, showHidden?, showDeleted?, scope? })</code></li>
+<li><code>aclList({ calendarId?, scope? })</code></li>
+<li><code>colors({ scope? })</code></li>
+<li><code>time({ timezone?, scope? })</code></li>
+<li><code>events({ calendarId?, from?, to?, maxResults?, singleEvents?, orderBy?, scope? })</code></li>
+<li><code>eventsAll({ from?, to?, maxResults?, scope? })</code></li>
+<li><code>eventGet({ calendarId?, eventId, scope? })</code></li>
+<li><code>search({ calendarId?, query, from?, to?, maxResults?, scope? })</code></li>
+<li><code>create({ calendarId?, summary, from, to, attendees?, location?, description?, timezone?, scope? })</code></li>
+<li><code>update({ calendarId?, eventId, summary?, from?, to?, attendees?, location?, description?, timezone?, scope? })</code></li>
+<li><code>remove({ calendarId?, eventId, scope? })</code></li>
+<li><code>respond({ calendarId?, eventId, status, sendUpdates?, scope? })</code></li>
+<li><code>freebusy({ calendars, from, to, timezone?, scope? })</code></li>
+<li><code>conflicts({ calendars, from, to, timezone?, scope? })</code></li>
+</ul>
+<p>Configuration:</p>
+<ul>
+<li><code>configure({ calendarId?, userId? })</code> sets defaults (<code>calendarId</code> defaults to <code>primary</code>, <code>userId</code> defaults to <code>me</code>).</li>
+<li><code>env.json</code> for this module has no required or optional keys.</li>
+<li>Ensure <code>gauth@latest</code> is configured before calling calendar methods; scopes are passed through via <code>scope</code> arguments.</li>
+</ul>
+<p>Usage:</p>
+<pre class="code"><code>
+const gcalendar = require(&#x27;gcalendar@latest&#x27;);
+
+gcalendar.configure({ calendarId: &#x27;primary&#x27;, userId: &#x27;me&#x27; });
+</code></pre>
+<p>Examples:</p>
+<pre class="code"><code>
+const gcalendar = require(&#x27;gcalendar@latest&#x27;);
+
+await gcalendar.calendarsList();
+await gcalendar.colors();
+await gcalendar.time({ timezone: &#x27;America/New_York&#x27; });
+</code></pre>
+<pre class="code"><code>
+await gcalendar.events({
+  calendarId: &#x27;primary&#x27;,
+  from: &#x27;2025-01-01T00:00:00Z&#x27;,
+  to: &#x27;2025-01-08T00:00:00Z&#x27;,
+  maxResults: 50
+});
+
+await gcalendar.search({
+  calendarId: &#x27;primary&#x27;,
+  query: &#x27;meeting&#x27;,
+  from: &#x27;2025-01-01T00:00:00Z&#x27;,
+  to: &#x27;2025-01-31T00:00:00Z&#x27;,
+  maxResults: 50
+});
+</code></pre>
+<pre class="code"><code>
+await gcalendar.create({
+  calendarId: &#x27;primary&#x27;,
+  summary: &#x27;Team Sync&#x27;,
+  from: &#x27;2025-01-15T14:00:00Z&#x27;,
+  to: &#x27;2025-01-15T15:00:00Z&#x27;,
+  attendees: &#x27;alice@example.com,bob@example.com&#x27;,
+  location: &#x27;Zoom&#x27;
+});
+
+await gcalendar.respond({ calendarId: &#x27;primary&#x27;, eventId, status: &#x27;accepted&#x27; });
+await gcalendar.freebusy({
+  calendars: &#x27;primary,work@example.com&#x27;,
+  from: &#x27;2025-01-15T00:00:00Z&#x27;,
+  to: &#x27;2025-01-16T00:00:00Z&#x27;
+});
+</code></pre>
+      </div>
+      
+    </main>
+  </body>
+</html>

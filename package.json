@@ -1,0 +1,17 @@
+{
+  "name": "@instago/gcalendar",
+  "version": "1.0.1",
+  "description": "Module gcalendar",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "instago",
+    "gcalendar"
+  ],
+  "files": [
+    "index.js",
+    "ReadMe.MD",
+    "LICENSE"
+  ]
+}
