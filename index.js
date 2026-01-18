@@ -1,4 +1,4 @@
-// Google Calendar helper using gauth@1.0.0 and Calendar REST API.
+// Google Calendar helper using gauth@latest and Calendar REST API.
 //
 // API (selected):
 // - configure({ calendarId?, userId? })
@@ -18,12 +18,12 @@
 // - conflicts({ calendars, from, to, timezone?, scope? })
 
 (function() {
-  const httpx = require('http@1.0.0');
-  const json = require('json@1.0.0');
-  const auth = require('auth@1.0.0');
-  const gauth = require('gauth@1.0.0');
-  const qs = require('qs@1.0.0');
-  const log = require('log@1.0.0').create('gcalendar');
+  const httpx = require('http@latest');
+  const json = require('json@latest');
+  const auth = require('auth@latest');
+  const gauth = require('gauth@latest');
+  const qs = require('qs@latest');
+  const log = require('log@latest').create('gcalendar');
 
   const CAL_BASE = 'https://www.googleapis.com/calendar/v3';
   const DEFAULT_SCOPE = ['calendar'];

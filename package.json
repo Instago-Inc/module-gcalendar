@@ -1,6 +1,6 @@
 {
   "name": "@instago/gcalendar",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Module gcalendar",
   "main": "index.js",
   "type": "commonjs",

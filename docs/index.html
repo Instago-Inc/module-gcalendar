@@ -59,12 +59,13 @@
   <body>
     <main>
       <h1>module/gcalendar - V8 module</h1>
-      <p class="intro">Connect Google Calendar actions to your workflows with a focused helper that covers common tasks like listing calendars, searching events, and checking availability. It is designed to keep automation setup lightweight and predictable.</p>
+      <p class="intro">Connect Google Calendar actions to your workflows with a focused helper for everyday scheduling tasks. It keeps setup lightweight while still covering the essentials you reach for most often.</p>
       <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
       <div class="section">
         <h2>Technical reference</h2>
         <h1>module/gcalendar - V8 module</h1>
-<p>Connect Google Calendar actions to your workflows with a focused helper that covers common tasks like listing calendars, searching events, and checking availability. It is designed to keep automation setup lightweight and predictable.</p>
+<p>Connect Google Calendar actions to your workflows with a focused helper for everyday scheduling tasks. It keeps setup lightweight while still covering the essentials you reach for most often.</p>
+<p>Use it to browse calendars, look up events, and check availability without building a full integration from scratch.</p>
 <p>Learn more at https://instago.ai.</p>
 <h2>Technical reference</h2>
 <p>Exports:</p>
@@ -90,6 +91,7 @@
 <li><code>configure({ calendarId?, userId? })</code> sets defaults (<code>calendarId</code> defaults to <code>primary</code>, <code>userId</code> defaults to <code>me</code>).</li>
 <li><code>env.json</code> has no required or optional keys.</li>
 <li>Ensure <code>gauth@latest</code> is configured before calling calendar methods; scopes are passed through via <code>scope</code> arguments.</li>
+<li>Most methods return <code>{ ok, status?, data?, raw? }</code> or <code>{ ok: false, error }</code> for validation failures.</li>
 </ul>
 <p>Usage:</p>
 <pre class="code"><code>
@@ -139,7 +141,15 @@ await gcalendar.freebusy({
 });
 </code></pre>
       </div>
-      
+      <div class="section">
+  <h2>Changelog</h2>
+  <h2>v1.0.2 - Docs Refresh for Google Calendar Helper</h2>
+<p>Refined the messaging around Google Calendar workflow automation to spotlight listing calendars, searching events, and checking availability while keeping configuration details transparent.</p>
+<h3>Changed</h3>
+<ul>
+<li>Updated README and docs copy to highlight the helper&#x27;s core calendar actions and clarify that <code>env.json</code> has no keys.</li>
+</ul>
+</div>
     </main>
   </body>
 </html>

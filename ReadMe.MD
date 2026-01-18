@@ -1,6 +1,8 @@
 # module/gcalendar - V8 module
 
-Connect Google Calendar actions to your workflows with a focused helper that covers common tasks like listing calendars, searching events, and checking availability. It is designed to keep automation setup lightweight and predictable.
+Connect Google Calendar actions to your workflows with a focused helper for everyday scheduling tasks. It keeps setup lightweight while still covering the essentials you reach for most often.
+
+Use it to browse calendars, look up events, and check availability without building a full integration from scratch.
 
 Learn more at https://instago.ai.
 
@@ -27,6 +29,7 @@ Configuration:
 - `configure({ calendarId?, userId? })` sets defaults (`calendarId` defaults to `primary`, `userId` defaults to `me`).
 - `env.json` has no required or optional keys.
 - Ensure `gauth@latest` is configured before calling calendar methods; scopes are passed through via `scope` arguments.
+- Most methods return `{ ok, status?, data?, raw? }` or `{ ok: false, error }` for validation failures.
 
 Usage:
 ```js
